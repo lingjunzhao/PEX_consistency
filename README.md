@@ -22,9 +22,26 @@ conda env create -n new_env_name -f environment.yml
 
 ### I. Simple PEX Consistency Computation
 
-1. Download SFT model (trained from Llama2-13B) from [here](https://drive.google.com/file/d/1eRY0Cykz66FrhxuqoOHC-nFAyTEb-bMm/view?usp=sharing), unzip, and put it in `trained_models` folder.
+1. Download SFT model (fine-tuned on TripAdvisor dataset from Llama2-13B) from [here](https://drive.google.com/file/d/1eRY0Cykz66FrhxuqoOHC-nFAyTEb-bMm/view?usp=sharing), unzip, and put it in `trained_models` folder.
 
-2. Run the following script:
+
+2. Call PEX score computation:
+
+To compute the PEX score, specify the review to be classified, the model's prediction, and its explanation. For example:
+
+```aiignore
+python3 compute_pex_score.py \
+  --model_name llama2_13b_finetune_review \
+  --review "Striking architecture is only the beginning of what can only be described as one of the best hotel experiences of my professional life. The attention to detail in the room and the bathroom is remarkable and the bed is the best night's sleep I've ever experienced in a hotel. Gorgeous LCD tv and Bose wave machine added to my enjoyment. Sofitel is worth the extra \$'s." \
+  --prediction "Truthful" \
+  --explanation "[reason1] Specific details: The reviewer provides specific details about the room and the bathroom, such as the remarkable bathroom, which suggests that they experienced it firsthand. [reason2] Enhanced experience: The reviewer suggests that their experience was enhanced by the architecture, in-room technology, and bathroom amenities, which suggests that the hotel's features impressed them."
+```
+
+The output will be displayed as:
+
+`PEX score:  4.25`
+
+3. (Optional) Run the following script to compute PEX consistency on the validation set:
 ```aiignore
 python scripts/compute_pex.py
 ```
