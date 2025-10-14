@@ -43,7 +43,7 @@ The output will be displayed as:
 
 3. (Optional) Run the following script to compute PEX consistency on the validation set:
 ```aiignore
-python scripts/compute_pex.py
+bash scripts/compute_pex.sh
 ```
 
 The output will be saved to `test_models/compute_pex_example/val_explanations_adjusted_woe.json`
